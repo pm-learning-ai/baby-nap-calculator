@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://baby-nap-calculator.vercel.app/sitemap.xml

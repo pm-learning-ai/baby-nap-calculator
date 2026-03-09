@@ -264,6 +264,56 @@ button#calcBtn:active {
   margin-top: 3px;
 }
 
+/* SEO content section */
+.seo-content {
+  width: 100%;
+  max-width: 720px;
+  margin-top: 48px;
+  padding-top: 32px;
+  padding-left: 16px;
+  padding-right: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.seo-content h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  margin-top: 32px;
+  color: var(--color-text);
+}
+
+.seo-content h2:first-child {
+  margin-top: 0;
+}
+
+.seo-content h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  margin-top: 20px;
+  color: var(--color-primary-dark);
+}
+
+.seo-content p,
+.seo-content dd {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.seo-content dt {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: 16px;
+  color: var(--color-text);
+}
+
+.seo-content dl {
+  margin-left: 0;
+}
+
 /* Footer */
 footer {
   width: 100%;
