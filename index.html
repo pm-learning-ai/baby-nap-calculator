@@ -3,40 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Baby Nap Schedule Calculator</title>
+  <title>Baby Nap Schedule Calculator | Free Tool for Parents</title>
+  <meta name="description" content="Free baby nap schedule calculator — instantly generate a full day sleep schedule based on your baby's age and morning wake time. Based on age-appropriate wake windows." />
+  <meta name="keywords" content="baby nap schedule, baby sleep calculator, nap schedule by age, wake windows, infant sleep, baby schedule tool" />
+  <meta property="og:title" content="Baby Nap Schedule Calculator | Free Tool for Parents" />
+  <meta property="og:description" content="Generate a full day nap schedule for your baby based on age and wake time. Free tool for parents." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
+  <main class="container">
     <header>
       <h1>Baby Nap Schedule Calculator</h1>
-      <p class="subtitle">Generate a full day schedule based on your baby's age</p>
+      <p class="subtitle">Free baby sleep schedule calculator — enter your baby's age and wake time to get a full nap schedule for the day</p>
     </header>
 
-    <div class="form-card">
-      <div class="field">
-        <label for="ageGroup">Baby's Age</label>
-        <select id="ageGroup">
-          <option value="0-3m">0–3 months</option>
-          <option value="4-6m" selected>4–6 months</option>
-          <option value="7-9m">7–9 months</option>
-          <option value="10-12m">10–12 months</option>
-          <option value="13-18m">13–18 months</option>
-        </select>
+    <div class="layout">
+      <div class="form-col">
+        <form class="form-card" onsubmit="return false;">
+          <div class="field">
+            <label for="ageGroup">Baby's Age</label>
+            <select id="ageGroup">
+              <option value="0-3m">0–3 months</option>
+              <option value="4-6m" selected>4–6 months</option>
+              <option value="7-9m">7–9 months</option>
+              <option value="10-12m">10–12 months</option>
+              <option value="13-18m">13–18 months</option>
+            </select>
+            <p class="helper-text">Wake windows are the awake time between sleeps. Longer windows as baby grows.</p>
+          </div>
+
+          <div class="field">
+            <label for="wakeTime">Morning Wake Time</label>
+            <input type="time" id="wakeTime" value="07:00" />
+          </div>
+
+          <div id="errorMsg" class="error-msg" role="alert"></div>
+
+          <button id="calcBtn" type="submit">Calculate Nap Schedule</button>
+        </form>
       </div>
 
-      <div class="field">
-        <label for="wakeTime">Morning Wake Time</label>
-        <input type="time" id="wakeTime" value="07:00" />
+      <div class="results-col">
+        <section id="results" class="results hidden" aria-live="polite">
+          <div id="scheduleList"></div>
+        </section>
       </div>
-
-      <button id="calcBtn">Generate Schedule</button>
     </div>
+  </main>
 
-    <section id="results" class="results hidden">
-      <div id="scheduleList"></div>
-    </section>
-  </div>
+  <footer>
+    <p>This tool provides general guidance based on typical wake windows by age. Every baby is different — always follow your baby's cues. Not a substitute for medical advice.</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>

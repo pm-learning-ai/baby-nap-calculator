@@ -73,12 +73,26 @@ function renderSchedule(schedule) {
   list.appendChild(bedRow);
 }
 
+function showError(msg) {
+  const el = document.getElementById('errorMsg');
+  el.textContent = msg;
+  el.classList.add('visible');
+}
+
+function clearError() {
+  const el = document.getElementById('errorMsg');
+  el.textContent = '';
+  el.classList.remove('visible');
+}
+
 function calculate() {
+  clearError();
+
   const ageKey = document.getElementById('ageGroup').value;
   const wakeTimeStr = document.getElementById('wakeTime').value;
 
   if (!wakeTimeStr) {
-    alert('Please enter a wake-up time.');
+    showError('Please enter a wake-up time.');
     return;
   }
 
@@ -87,13 +101,20 @@ function calculate() {
   renderSchedule(schedule);
 
   const results = document.getElementById('results');
-  results.classList.remove('hidden', 'visible');
-  // Force reflow to re-trigger animation
-  void results.offsetHeight;
-  results.classList.add('visible');
+  results.classList.remove('hidden');
+
+  // On mobile, scroll results into view
+  if (window.innerWidth < 640) {
+    results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
 }
 
 document.getElementById('calcBtn').addEventListener('click', calculate);
+
+document.querySelector('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  calculate();
+});
 
 document.getElementById('wakeTime').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') calculate();
